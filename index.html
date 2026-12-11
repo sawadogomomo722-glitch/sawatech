@@ -930,7 +930,7 @@ $("#year").textContent=new Date().getFullYear();
    Médias : bucket privé sawatech-media, affichés par URLs signées.
    Si Supabase est injoignable, le catalogue de secours ci-dessus reste affiché.
    ============================================================ */
-const SB_URL="https://vqjnkhajeteldltzndly.supabase.co",SB_KEY="COLLER_ICI_LA_CLE_PUBLISHABLE",BUCKET="sawatech-media",FEAT="\n\n## Caractéristiques\n";
+const SB_URL="https://vqjnkhajeteldltzndly.supabase.co",SB_KEY="sb_publishable_71BR8MKGNt5Z8dGlXrK5kw_3EU-T0Uq",BUCKET="sawatech-media",FEAT="\n\n## Caractéristiques\n";
 const splitDesc=d=>{d=d||"";const i=d.indexOf(FEAT);return i<0?[d,[]]:[d.slice(0,i),d.slice(i+FEAT.length).split("\n").map(x=>x.replace(/^- /,"")).filter(Boolean)]};
 async function loadSupabase(){
   if(!window.supabase||SB_KEY.startsWith("COLLER"))throw Error("Supabase non configuré");
