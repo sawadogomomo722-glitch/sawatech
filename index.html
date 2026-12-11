@@ -948,8 +948,11 @@ async function loadSupabase(){
   const prods=p.data.filter(x=>x.status==="published").map(x=>{const[d,f]=splitDesc(x.description);const o={id:x.slug,status:"published",category:cat[x.category_id]?.slug||"autres",name:x.name,short:x.short_description||"",description:d,features:f,...med("product",x.id)};if(x.compare_at_price_xof&&x.price_xof!=null&&x.compare_at_price_xof>x.price_xof){o.initial=x.compare_at_price_xof;o.promo=x.price_xof;}else if(x.price_xof!=null)o.price=x.price_xof;return o;});
   const servs=s.data.filter(x=>x.status==="published").map(x=>{const[d,f]=splitDesc(x.description);const o={id:x.slug,status:"published",kind:x.cta_action==="chat"?"chat":"order",name:x.name,category:"Service SAWATECH",short:x.short_description||"",description:d,features:f,ctaLabel:x.cta_label||"",...med("service",x.id)};if(x.price_from_xof!=null)o.price=x.price_from_xof;o.orderMessage="Bonjour SAWATECH, je souhaite commander : "+x.name+(o.price?" ("+money(o.price)+")":"")+".";o.chatMessage="Bonjour SAWATECH, je souhaite discuter de votre service : "+x.name+".";return o;});
   const keep=CATALOG.services.filter(x=>x.showcase==="androx");   /* vitrine ANDROX : pas représentable dans le schéma */
-  CATALOG.products=prods;CATALOG.services=[...keep,...servs];
-  Object.keys(CATEGORIES).forEach(k=>delete CATEGORIES[k]);Object.assign(CATEGORIES,names,{autres:"Autres"});
+  /* Base vide (aucun publie) : le catalogue integre de secours reste affiche
+     afin que les articles du fichier ne disparaissent jamais. Des que la base
+     contient des produits publies, ils prennent le relais automatiquement. */
+  if(prods.length){CATALOG.products=prods;Object.keys(CATEGORIES).forEach(k=>delete CATEGORIES[k]);Object.assign(CATEGORIES,names,{autres:"Autres"});}
+  if(servs.length)CATALOG.services=[...keep,...servs];
 }
 $("#productGrid").innerHTML='<div class="empty">Chargement des articles…</div>';
 loadSupabase().catch(e=>console.warn("Supabase indisponible, catalogue de secours affiché :",e)).finally(()=>{renderFilters();renderProducts();renderServices();renderAndrox();observeReveal();collect3d();frame();});
