@@ -4,3 +4,7 @@ Thumbs.db
 
 # Local Netlify folder
 .netlify
+
+# Fichiers agent locaux (non publies)
+.agents/
+opencode.jsonc
