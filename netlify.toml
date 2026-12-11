@@ -1,0 +1,4 @@
+# Déploiement Netlify du site public SAWATECH (fichier unique, sans build)
+[build]
+  publish = "."
+  command = ""
