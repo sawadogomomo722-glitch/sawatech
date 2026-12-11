@@ -791,8 +791,13 @@ async function loadSupabase(){
   if(prods.length){CATALOG.products=prods;Object.keys(CATEGORIES).forEach(k=>delete CATEGORIES[k]);Object.assign(CATEGORIES,names,{autres:"Autres"});}
   if(servs.length)CATALOG.services=[...keep,...servs];
 }
-$("#productGrid").innerHTML='<div class="empty">Chargement des articles…</div>';
-loadSupabase().catch(e=>console.warn("Supabase indisponible, catalogue de secours affiché :",e)).finally(()=>{renderFilters();renderProducts();renderServices();renderAndrox();collect3d();frame();});
+/* Catalogue intégré affiché immédiatement (comme le premier site).
+   Supabase ne le remplace que s'il renvoie des produits publiés,
+   avec un délai maximal pour ne jamais bloquer l'affichage. */
+renderFilters();renderProducts();renderServices();renderAndrox();
+Promise.race([loadSupabase(),new Promise((_,rej)=>setTimeout(()=>rej(new Error("timeout Supabase")),8000))])
+  .catch(e=>console.warn("Supabase indisponible, catalogue intégré conservé :",e))
+  .finally(()=>{renderFilters();renderProducts();renderServices();renderAndrox();collect3d();frame();});
 })();
 </script>
 
