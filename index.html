@@ -383,7 +383,9 @@ footer{padding-bottom:90px}
   #productGrid .photo{height:auto;aspect-ratio:4/5}
   #serviceGrid .photo{height:auto;aspect-ratio:4/3}
   #serviceGrid .photo.dark{aspect-ratio:4/5}
-  #productGrid .photo img,#serviceGrid .photo img{object-fit:cover}
+  #productGrid .photo img{object-fit:cover}
+  #serviceGrid .photo img{object-fit:contain}
+  #serviceGrid .photo.cover img{object-fit:cover}
   #productGrid .photo.dark img,#serviceGrid .photo.dark img{object-fit:contain}
   #productGrid .card,#serviceGrid .card{border-radius:26px;box-shadow:0 18px 44px rgba(27,37,57,.14)}
   #productGrid .card-body,#serviceGrid .card-body{padding:22px 22px 26px}
@@ -395,8 +397,6 @@ footer{padding-bottom:90px}
   .filters{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;padding:2px 2px 10px;scrollbar-width:none}
   .filters::-webkit-scrollbar{display:none}
   .filter{flex:0 0 auto}
-  html{scroll-snap-type:y proximity}
-  #productGrid .tilt,#serviceGrid .tilt{scroll-snap-align:start;scroll-margin-top:84px}
 }
 @supports (animation-timeline: view()){
   @media(max-width:760px) and (prefers-reduced-motion:no-preference){
