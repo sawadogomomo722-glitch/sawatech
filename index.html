@@ -377,63 +377,65 @@ footer{padding-bottom:90px}
   .card h3{overflow-wrap:anywhere;hyphens:auto;font-size:clamp(1.05rem,4.6vw,1.3rem)}
 }
 
-/* --- Mobile story : un article apres l'autre, motion design au defilement --- */
+/* --- Catalogue compact : grille, barre sticky, fiche --- */
+.mini{display:flex;flex-direction:column;width:100%;height:100%;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;text-align:left;cursor:pointer;padding:0;-webkit-tap-highlight-color:transparent;transition:transform .3s var(--ease),box-shadow .3s var(--ease);animation:card-in .3s var(--ease) backwards}
+.mini:active{transform:scale(.97)}
+.mini:hover{transform:translateY(-3px);box-shadow:0 16px 36px rgba(27,37,57,.16)}
+.mini .photo{height:auto;aspect-ratio:4/5;cursor:pointer}
+#serviceGrid .mini .photo{aspect-ratio:4/3}
+#serviceGrid .mini .photo.dark{aspect-ratio:4/5}
+.mini .photo img{object-fit:contain}
+#serviceGrid .mini .photo.cover img{object-fit:cover}
+.mini-body{display:flex;flex-direction:column;gap:5px;padding:12px 14px 14px;flex:1}
+.mini h3{font-family:var(--serif);font-weight:700;font-size:1.16rem;line-height:1.15;color:var(--navy);margin:0;overflow-wrap:anywhere}
+.mini .price{margin:0;min-height:0}
+.mini .price .now{font-size:1.28rem}
+.mini .price .old{font-size:.76rem}
+.mini .price .off{font-size:.68rem}
+.mini .price .save{display:none}
+.mini .price-rows{font-size:.78rem}
+.mini .price-rows b{font-size:1rem}
+.ph-count{position:absolute;right:10px;bottom:10px;background:#0f1b33d9;color:#fff;border-radius:999px;padding:4px 10px;font-size:.68rem;font-weight:600}
+@keyframes card-in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@media(min-width:1150px){#productGrid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.filters{position:sticky;top:72px;z-index:25;background:rgba(248,244,236,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);padding-top:10px;padding-bottom:10px;margin-bottom:24px;border-bottom:1px solid var(--line)}
+.to-top{position:fixed;left:16px;bottom:18px;z-index:55;width:44px;height:44px;border-radius:50%;border:1px solid rgba(245,184,61,.55);background:rgba(5,10,24,.88);color:#F5B83D;display:grid;place-items:center;opacity:0;pointer-events:none;transform:translateY(8px);transition:opacity .25s var(--ease),transform .25s var(--ease);cursor:pointer}
+.to-top svg{width:20px;height:20px}
+.to-top.show{opacity:1;pointer-events:auto;transform:none}
+.tabbar{display:none}
+.m-back{display:none}
+.m-count{position:absolute;top:14px;left:14px;z-index:6;background:#0f1b33d9;color:#fff;border-radius:999px;padding:6px 12px;font-size:.78rem;font-weight:600}
+.m-count:empty{display:none}
+.arrow.off{opacity:.35;pointer-events:none}
+.modal.enter-next .dialog{animation:sheet-next .3s var(--ease)}
+.modal.enter-prev .dialog{animation:sheet-prev .3s var(--ease)}
+@keyframes sheet-next{from{opacity:.4;transform:translateX(26px)}to{opacity:1;transform:none}}
+@keyframes sheet-prev{from{opacity:.4;transform:translateX(-26px)}to{opacity:1;transform:none}}
 @media(max-width:760px){
-  #productGrid,#serviceGrid{grid-template-columns:1fr;gap:24px}
-  #productGrid .photo,#serviceGrid .photo{height:250px}
-  #productGrid .photo img{object-fit:contain}
-  #serviceGrid .photo img{object-fit:contain}
-  #serviceGrid .photo.cover img{object-fit:cover}
-  #productGrid .photo.dark img,#serviceGrid .photo.dark img{object-fit:contain}
-  #productGrid .card,#serviceGrid .card{border-radius:26px;box-shadow:0 18px 44px rgba(27,37,57,.14)}
-  #productGrid .card-body,#serviceGrid .card-body{padding:18px 20px 22px}
-  #productGrid .card h3,#serviceGrid .card h3{overflow-wrap:anywhere;hyphens:auto;font-size:clamp(1.35rem,5.6vw,1.7rem)}
-  #productGrid .desc,#serviceGrid .desc{font-size:.95rem;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-bottom:10px}
-  #productGrid .features,#serviceGrid .features{font-size:.88rem;line-height:1.45;margin-bottom:12px}
-  #productGrid .price .now,#serviceGrid .price .now{font-size:1.9rem}
-  #productGrid .card-foot .btn,#serviceGrid .card-foot .btn{min-height:52px;font-size:.98rem}
-  .filters{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;padding:2px 2px 10px;scrollbar-width:none}
+  #productGrid,#serviceGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .filters{top:72px;flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;scrollbar-width:none}
   .filters::-webkit-scrollbar{display:none}
   .filter{flex:0 0 auto}
-}
-@supports (animation-timeline: view()){
-  @media(max-width:760px) and (prefers-reduced-motion:no-preference){
-    #productGrid .card,#serviceGrid .card{animation:story-in linear both;animation-timeline:view();animation-range:entry 0% entry 45%}
-    #productGrid .photo img,#serviceGrid .photo img{animation:story-zoom linear both;animation-timeline:view();animation-range:entry 0% cover 40%}
-  }
-}
-@keyframes story-in{from{opacity:.25;transform:translateY(46px) scale(.97) rotateX(5deg)}to{opacity:1;transform:none}}
-@keyframes story-zoom{from{transform:scale(1.08)}to{transform:scale(1)}}
-/* --- Barre de navigation basse mobile + carrousels swipe --- */
-.tabbar,.car-ui{display:none}
-@media(max-width:760px){
+  .mini h3{font-size:1.02rem}
+  .mini-body{padding:10px 12px 12px}
+  .mini .price .now{font-size:1.12rem}
   .wa-float{display:none}
-  #productGrid,#serviceGrid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;padding:6px 2px 12px;scrollbar-width:none}
-  #productGrid::-webkit-scrollbar,#serviceGrid::-webkit-scrollbar{display:none}
-  #productGrid .tilt,#serviceGrid .tilt{flex:0 0 100%;scroll-snap-align:center;min-height:clamp(630px,calc(100svh - 205px),710px);opacity:.55;transform:scale(.96);transition:opacity .35s var(--ease),transform .35s var(--ease)}
-  #productGrid .tilt.is-active,#serviceGrid .tilt.is-active{opacity:1;transform:none}
-  .car-ui{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 6px 4px}
-  .car-dots{display:flex;gap:6px;align-items:center}
-  .car-dot{width:8px;height:8px;border-radius:999px;border:0;padding:0;background:#c9cfdd;cursor:pointer;transition:width .25s,background-color .25s}
-  .car-dot.on{width:22px;background:var(--gold,#F5B83D)}
-  .car-count{font-size:.82rem;font-weight:600;color:var(--muted)}
-  .tabbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:60;background:rgba(5,10,24,.94);backdrop-filter:blur(10px);border-top:1px solid rgba(245,184,61,.35);padding-bottom:env(safe-area-inset-bottom)}
+  .tabbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:60;background:rgba(5,10,24,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid rgba(245,184,61,.35);padding-bottom:env(safe-area-inset-bottom)}
   .tabbar a{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:9px 2px 7px;color:#cfd6e4;text-decoration:none;font-size:.66rem;font-weight:600;letter-spacing:.02em}
   .tabbar a svg{width:23px;height:23px}
   .tabbar a.on{color:var(--gold,#F5B83D)}
   .tabbar a.tab-wa{color:#0b1226;background:var(--gold,#F5B83D);margin:6px 8px 6px 2px;border-radius:14px}
+  .to-top{left:12px;bottom:calc(78px + env(safe-area-inset-bottom))}
   footer{padding-bottom:calc(86px + env(safe-area-inset-bottom))}
+  .modal{align-items:flex-end;padding:0}
+  .dialog{width:100%;max-width:100%;max-height:92dvh;border-radius:24px 24px 0 0;display:flex;flex-direction:column;overflow:hidden}
+  .viewer{flex:0 0 34dvh;min-height:0;height:34dvh}
+  .side{overflow-y:auto;padding:18px 20px calc(18px + env(safe-area-inset-bottom))}
+  .side .btn{position:sticky;bottom:0;margin-top:14px;box-shadow:0 -10px 22px rgba(255,253,248,.95)}
+  .m-back{display:grid;place-items:center;position:absolute;top:12px;left:12px;z-index:7;width:40px;height:40px;border-radius:50%;border:0;background:#0f1b33e6;color:#fff;font-size:1.35rem;line-height:1;cursor:pointer}
+  .m-count{left:60px;top:19px}
 }
-/* --- Cartes facon telephone, fleche de glissement discrete --- */
-@media(max-width:760px){
-  #productGrid,#serviceGrid{overscroll-behavior-x:contain;perspective:1000px}
-  #productGrid .card,#serviceGrid .card{border:2px solid #1b2539;border-radius:30px}
-  #productGrid .photo:after,#serviceGrid .photo:after{content:"";position:absolute;top:10px;left:50%;transform:translateX(-50%);width:84px;height:20px;border-radius:999px;background:#0a1326;z-index:3;pointer-events:none}
-  .swipe-hint{display:none;position:absolute;right:12px;top:50%;width:36px;height:36px;border-radius:50%;background:rgba(10,19,38,.6);color:var(--gold,#F5B83D);place-items:center;z-index:4;pointer-events:none;box-shadow:0 4px 14px rgba(0,0,0,.35)}
-  .swipe-hint:before{content:"›";font-size:28px;line-height:1;padding-bottom:4px;font-weight:700}
-  #productGrid.car-start .swipe-hint,#serviceGrid.car-start .swipe-hint{display:grid;animation:car-blink 1.6s ease-in-out infinite}
-}
-@keyframes car-blink{0%,100%{opacity:1;transform:translateY(-50%) translateX(0) scale(1)}50%{opacity:.25;transform:translateY(-50%) translateX(6px) scale(1.08)}}
+@media(max-width:620px){.filters{top:62px}}
 </style>
 <script type="application/ld+json">
 {
@@ -636,13 +638,12 @@ footer{padding-bottom:90px}
     <div class="section-head reveal"><div class="eyebrow">Offres de Noël · −50 %</div><h2>Vos équipements préférés, maintenant à moitié prix.</h2><p>Noël approche : faites-vous plaisir à prix exceptionnel. Chaque article est remisé de 50 % sur son prix d'origine.</p></div>
     <div class="filters reveal" id="productFilters" role="group" aria-label="Filtrer les produits"></div>
     <div class="grid" id="productGrid">
-    <div class="tilt s3d" data-k="0"><article class="card"><button class="photo" type="button" data-open="ceinture-chauffante" aria-label="Voir les photos : Ceinture menstruelle chauffante"><img src="img/ceinture.webp" alt="Ceinture menstruelle chauffante" loading="lazy" decoding="async"><span class="promo-tag">−50 %</span><span class="badge">Voir en grand</span><span class="swipe-hint" aria-hidden="true"></span></button><div class="card-body"><div class="category">Bien-être</div><h3>Ceinture menstruelle chauffante</h3><p class="desc">Une ceinture chauffante réglable, pensée pour apporter plus de confort pendant les périodes menstruelles.</p><ul class="features"><li>Chaleur réglable</li><li>Écran numérique intégré</li><li>Ceinture ajustable</li><li>Format pratique à porter</li></ul><div class="card-foot"><div class="price"><span class="now">6 500 F CFA</span><span class="old">13 000 F CFA</span><span class="off">−50 %</span><span class="save">Vous économisez 6 500 F CFA</span></div><a class="btn btn-order" href="https://wa.me/22664442942?text=Bonjour%20SAWATECH%2C%20je%20souhaite%20commander%20%3A%20Ceinture%20menstruelle%20chauffante%20%286%20500%20F%20CFA%29." target="_blank" rel="noopener">Commander maintenant ↗</a></div></div></article></div>
-    <div class="tilt s3d" data-k="1"><article class="card"><button class="photo" type="button" data-open="micro-cravate" aria-label="Voir les photos : Kit de microphones-cravates sans fil"><img src="img/micro1.webp" alt="Kit de microphones-cravates sans fil" loading="lazy" decoding="async"><span class="promo-tag">−50 %</span><span class="badge">2 photos · voir en grand</span><span class="swipe-hint" aria-hidden="true"></span></button><div class="card-body"><div class="category">Création de contenu</div><h3>Kit de microphones-cravates sans fil</h3><p class="desc">Un kit sans fil pour enregistrer vos vidéos et vos interviews avec un son clair.</p><ul class="features"><li>Deux microphones sans fil</li><li>Boîtier de rangement et de recharge</li><li>Récepteurs de connexion</li><li>Format compact</li></ul><div class="card-foot"><div class="price"><span class="now">8 000 F CFA</span><span class="old">16 000 F CFA</span><span class="off">−50 %</span><span class="save">Vous économisez 8 000 F CFA</span></div><a class="btn btn-order" href="https://wa.me/22664442942?text=Bonjour%20SAWATECH%2C%20je%20souhaite%20commander%20%3A%20Kit%20de%20microphones-cravates%20sans%20fil%20%288%20000%20F%20CFA%29." target="_blank" rel="noopener">Commander maintenant ↗</a></div></div></article></div>
-    <div class="tilt s3d" data-k="2"><article class="card"><button class="photo" type="button" data-open="trepied-x12" aria-label="Voir les photos : Trépied professionnel X-12"><img src="img/x12.webp" alt="Trépied professionnel X-12" loading="lazy" decoding="async"><span class="promo-tag">−50 %</span><span class="badge">Voir en grand</span><span class="swipe-hint" aria-hidden="true"></span></button><div class="card-body"><div class="category">Création de contenu</div><h3>Trépied professionnel X-12</h3><p class="desc">Un support polyvalent pour stabiliser votre smartphone, vos photos, vidéos, selfies et prises de vue à distance.</p><ul class="features"><li>Hauteur maximale annoncée : 2,10 m</li><li>Rotation à 360°</li><li>Télécommande sans fil</li><li>Sac de transport présenté sur le visuel</li></ul><div class="card-foot"><div class="price"><span class="now">9 000 F CFA</span><span class="old">18 000 F CFA</span><span class="off">−50 %</span><span class="save">Vous économisez 9 000 F CFA</span></div><a class="btn btn-order" href="https://wa.me/22664442942?text=Bonjour%20SAWATECH%2C%20je%20souhaite%20commander%20%3A%20Tr%C3%A9pied%20professionnel%20X-12%20%289%20000%20F%20CFA%29." target="_blank" rel="noopener">Commander maintenant ↗</a></div></div></article></div>
-    <div class="tilt s3d" data-k="3"><article class="card"><button class="photo" type="button" data-open="trepied-telephone" aria-label="Voir les photos : Trépied téléphone réglable 1,70 m"><img src="img/trepied170.webp" alt="Trépied téléphone réglable 1,70 m" loading="lazy" decoding="async"><span class="promo-tag">−50 %</span><span class="badge">Voir en grand</span><span class="swipe-hint" aria-hidden="true"></span></button><div class="card-body"><div class="category">Création de contenu</div><h3>Trépied téléphone réglable 1,70 m</h3><p class="desc">Filmez, photographiez et lancez vos lives avec un cadrage stable et les mains libres, jusqu&#x27;à 1,70 m.</p><ul class="features"><li>Hauteur réglable jusqu&#x27;à 1,70 m</li><li>Support ajustable compatible avec la plupart des smartphones</li><li>Pieds pliables pour le rangement et le transport</li><li>Idéal pour vidéos, photos, lives et appels vidéo</li></ul><div class="card-foot"><div class="price"><span class="now">3 500 F CFA</span><span class="old">7 000 F CFA</span><span class="off">−50 %</span><span class="save">Vous économisez 3 500 F CFA</span></div><a class="btn btn-order" href="https://wa.me/22664442942?text=Bonjour%20SAWATECH%2C%20je%20souhaite%20commander%20%3A%20Tr%C3%A9pied%20t%C3%A9l%C3%A9phone%20r%C3%A9glable%201%2C70%20m%20%283%20500%20F%20CFA%29." target="_blank" rel="noopener">Commander maintenant ↗</a></div></div></article></div>
-    <div class="tilt s3d" data-k="4"><article class="card"><button class="photo" type="button" data-open="tshirt-uni-couleurs" aria-label="Voir les photos : T-shirt uni, six coloris"><img src="img/ts1.webp" alt="T-shirt uni, six coloris" loading="lazy" decoding="async"><span class="promo-tag">−50 %</span><span class="badge">6 photos · voir en grand</span><span class="swipe-hint" aria-hidden="true"></span></button><div class="card-body"><div class="category">Mode</div><h3>T-shirt uni, six coloris</h3><p class="desc">Un basique sobre et facile à associer, en six coloris. Nous confirmons la disponibilité avant votre commande.</p><ul class="swatches" aria-label="Coloris disponibles"><li><button type="button" style="background:#f4f4f1" data-open="tshirt-uni-couleurs" data-index="0" aria-label="Voir le coloris Blanc"></button></li><li><button type="button" style="background:#1d4fd8" data-open="tshirt-uni-couleurs" data-index="1" aria-label="Voir le coloris Bleu"></button></li><li><button type="button" style="background:#5a3322" data-open="tshirt-uni-couleurs" data-index="2" aria-label="Voir le coloris Marron"></button></li><li><button type="button" style="background:#141414" data-open="tshirt-uni-couleurs" data-index="3" aria-label="Voir le coloris Noir"></button></li><li><button type="button" style="background:#f26a1b" data-open="tshirt-uni-couleurs" data-index="4" aria-label="Voir le coloris Orange"></button></li><li><button type="button" style="background:#1f9a4b" data-open="tshirt-uni-couleurs" data-index="5" aria-label="Voir le coloris Vert"></button></li><li><small>6 coloris</small></li></ul><ul class="features"><li>Manches courtes et col rond</li><li>Six coloris : blanc, bleu, marron, noir, orange et vert</li><li>Facile à porter au quotidien</li><li>Prix affiché par T-shirt</li></ul><div class="card-foot"><div class="price"><span class="now">2 000 F CFA</span><span class="old">4 000 F CFA</span><span class="off">−50 %</span><span class="save">Vous économisez 2 000 F CFA</span></div><a class="btn btn-order" href="https://wa.me/22664442942?text=Bonjour%20SAWATECH%2C%20je%20souhaite%20commander%20%3A%20T-shirt%20uni%2C%20six%20coloris%20%282%20000%20F%20CFA%29.%0ACouleur%20souhait%C3%A9e%20%3A%20%0ATaille%20%3A%20" target="_blank" rel="noopener">Commander maintenant ↗</a></div></div></article></div>
+    <div class="tilt s3d" data-k="0"><button type="button" class="card mini" style="animation-delay:0ms" data-open="ceinture-chauffante" aria-label="Voir la fiche : Ceinture menstruelle chauffante"><span class="photo"><img src="img/ceinture.webp" alt="Ceinture menstruelle chauffante" loading="lazy" decoding="async"><span class="promo-tag">−50 %</span></span><span class="mini-body"><h3>Ceinture menstruelle chauffante</h3><span class="price"><span class="now">6 500 F CFA</span><span class="old">13 000 F CFA</span><span class="off">−50 %</span><span class="save">Vous économisez 6 500 F CFA</span></span></span></button></div>
+    <div class="tilt s3d" data-k="1"><button type="button" class="card mini" style="animation-delay:45ms" data-open="micro-cravate" aria-label="Voir la fiche : Kit de microphones-cravates sans fil"><span class="photo"><img src="img/micro1.webp" alt="Kit de microphones-cravates sans fil" loading="lazy" decoding="async"><span class="promo-tag">−50 %</span><span class="ph-count">2 photos</span></span><span class="mini-body"><h3>Kit de microphones-cravates sans fil</h3><span class="price"><span class="now">8 000 F CFA</span><span class="old">16 000 F CFA</span><span class="off">−50 %</span><span class="save">Vous économisez 8 000 F CFA</span></span></span></button></div>
+    <div class="tilt s3d" data-k="2"><button type="button" class="card mini" style="animation-delay:90ms" data-open="trepied-x12" aria-label="Voir la fiche : Trépied professionnel X-12"><span class="photo"><img src="img/x12.webp" alt="Trépied professionnel X-12" loading="lazy" decoding="async"><span class="promo-tag">−50 %</span></span><span class="mini-body"><h3>Trépied professionnel X-12</h3><span class="price"><span class="now">9 000 F CFA</span><span class="old">18 000 F CFA</span><span class="off">−50 %</span><span class="save">Vous économisez 9 000 F CFA</span></span></span></button></div>
+    <div class="tilt s3d" data-k="3"><button type="button" class="card mini" style="animation-delay:135ms" data-open="trepied-telephone" aria-label="Voir la fiche : Trépied téléphone réglable 1,70 m"><span class="photo"><img src="img/trepied170.webp" alt="Trépied téléphone réglable 1,70 m" loading="lazy" decoding="async"><span class="promo-tag">−50 %</span></span><span class="mini-body"><h3>Trépied téléphone réglable 1,70 m</h3><span class="price"><span class="now">3 500 F CFA</span><span class="old">7 000 F CFA</span><span class="off">−50 %</span><span class="save">Vous économisez 3 500 F CFA</span></span></span></button></div>
+    <div class="tilt s3d" data-k="4"><button type="button" class="card mini" style="animation-delay:180ms" data-open="tshirt-uni-couleurs" aria-label="Voir la fiche : T-shirt uni, six coloris"><span class="photo"><img src="img/ts1.webp" alt="T-shirt uni, six coloris" loading="lazy" decoding="async"><span class="promo-tag">−50 %</span><span class="ph-count">6 photos</span></span><span class="mini-body"><h3>T-shirt uni, six coloris</h3><span class="price"><span class="now">2 000 F CFA</span><span class="old">4 000 F CFA</span><span class="off">−50 %</span><span class="save">Vous économisez 2 000 F CFA</span></span></span></button></div>
     </div>
-    <div class="car-ui"><div class="car-dots" id="productDots"></div><span class="car-count" id="productCount">1 / 5</span></div>
     <p class="note reveal"><b>Le cadeau idéal vous attend chez SAWATECH.</b> La promotion de Noël de −50 % s'applique à tous les articles, calculée sur le prix d'origine affiché ; les services ne sont pas concernés. Une question ? Notre équipe vous répond directement sur WhatsApp.</p>
   </div>
 </section>
@@ -653,11 +654,10 @@ footer{padding-bottom:90px}
   <div class="wrap">
     <div class="section-head reveal"><div class="eyebrow">Création &amp; services</div><h2>Offrez-vous du sur-mesure.</h2><p>Un sac à votre nom ou à vos initiales, une manette personnalisée à vos couleurs, un ordinateur relooké façon avant/après : envoyez-nous une photo de votre objet, nous vous présentons le résultat possible avant de commencer.</p></div>
     <div class="grid" id="serviceGrid">
-    <div class="tilt s3d" data-k="0"><article class="card"><button class="photo" type="button" data-open="personnalisation" aria-label="Voir les photos : Personnalisation sur mesure"><img src="img/perso-laptop-chiens.webp" alt="Personnalisation sur mesure" loading="lazy" decoding="async"><span class="badge">9 photos · voir en grand</span><span class="swipe-hint" aria-hidden="true"></span></button><div class="card-body"><div class="category">Service SAWATECH</div><h3>Personnalisation sur mesure</h3><p class="desc">Sacs à dos, manettes de jeu et ordinateurs portables, personnalisés avec le visuel de votre choix.</p><ul class="features"><li>Sacs, manettes de jeu et ordinateurs portables</li><li>Portrait, animal, personnage, logo ou texte de votre choix</li><li>Rendu et tarif confirmés avec vous avant commande</li></ul><div class="card-foot"><div class="price"><span class="ask">Tarif sur demande</span></div><a class="btn btn-order" href="https://wa.me/22664442942?text=Bonjour%20SAWATECH%2C%20je%20souhaite%20commander%20une%20personnalisation.%0ASupport%20%28ordinateur%20portable%20%C3%A0%206%20000%20F%20CFA%2C%20sac%20%C3%A0%20dos%20ou%20manette%29%20%3A%20%0AVisuel%20souhait%C3%A9%20%3A%20" target="_blank" rel="noopener">Demander un devis ↗</a></div></div></article></div>
-    <div class="tilt s3d" data-k="1"><article class="card"><button class="photo" type="button" data-open="conception-graphique" aria-label="Voir les photos : Affiches, logos et visuels"><img src="img/affiches.webp" alt="Affiches, logos et visuels" loading="lazy" decoding="async"><span class="badge">Voir en grand</span><span class="swipe-hint" aria-hidden="true"></span></button><div class="card-body"><div class="category">Service SAWATECH</div><h3>Affiches, logos et visuels</h3><p class="desc">Logos, affiches et visuels qui présentent votre activité avec clarté.</p><ul class="features"><li>Création de logos pour votre marque ou activité</li><li>Affiches pour vos offres et événements</li><li>Visuels adaptés à vos réseaux sociaux</li></ul><div class="card-foot"><div class="price"><span class="ask">Sur devis, après échange</span></div><a class="btn btn-chat" href="https://wa.me/22664442942?text=Bonjour%20SAWATECH%2C%20je%20souhaite%20discuter%20de%20votre%20service%20%3A%20Affiches%2C%20logos%20et%20visuels." target="_blank" rel="noopener">Demander un devis ↗</a></div></div></article></div>
-    <div class="tilt s3d" data-k="2"><article class="card"><button class="photo" type="button" data-open="tiktok" aria-label="Voir les photos : Création de compte TikTok monétisé"><img src="img/tiktok.webp" alt="Création de compte TikTok monétisé" loading="lazy" decoding="async"><span class="badge">Voir en grand</span><span class="swipe-hint" aria-hidden="true"></span></button><div class="card-body"><div class="category">Service SAWATECH</div><h3>Création de compte TikTok monétisé</h3><p class="desc">Nous créons et configurons votre compte TikTok, avec un profil bien présenté dès le départ.</p><ul class="features"><li>Création et configuration du compte</li><li>Mise en place du profil et de sa présentation</li><li>Premiers repères pour publier avec cohérence</li></ul><div class="card-foot"><div class="price"><span class="now">3 000 F CFA</span></div><a class="btn btn-order" href="https://wa.me/22664442942?text=Bonjour%20SAWATECH%2C%20je%20souhaite%20commander%20%3A%20Cr%C3%A9ation%20de%20compte%20TikTok%20mon%C3%A9tis%C3%A9%20%283%20000%20F%20CFA%29." target="_blank" rel="noopener">Demander un devis ↗</a></div></div></article></div>
+    <div class="tilt s3d" data-k="0"><button type="button" class="card mini" style="animation-delay:0ms" data-open="personnalisation" aria-label="Voir la fiche : Personnalisation sur mesure"><span class="photo cover"><img src="img/perso-laptop-chiens.webp" alt="Personnalisation sur mesure" loading="lazy" decoding="async"><span class="ph-count">9 photos</span></span><span class="mini-body"><h3>Personnalisation sur mesure</h3><span class="price"><div class="price-rows"><div><span>Ordinateur portable</span><b>6 000 F CFA</b></div><div><span>Sac à dos et manette</span><span class="ask">Tarif confirmé avec vous</span></div></div></span></span></button></div>
+    <div class="tilt s3d" data-k="1"><button type="button" class="card mini" style="animation-delay:45ms" data-open="conception-graphique" aria-label="Voir la fiche : Affiches, logos et visuels"><span class="photo dark"><img src="img/affiches.webp" alt="Affiches, logos et visuels" loading="lazy" decoding="async"></span><span class="mini-body"><h3>Affiches, logos et visuels</h3><span class="price"><span class="ask">Sur devis, après échange</span></span></span></button></div>
+    <div class="tilt s3d" data-k="2"><button type="button" class="card mini" style="animation-delay:90ms" data-open="tiktok" aria-label="Voir la fiche : Création de compte TikTok monétisé"><span class="photo dark"><img src="img/tiktok.webp" alt="Création de compte TikTok monétisé" loading="lazy" decoding="async"></span><span class="mini-body"><h3>Création de compte TikTok monétisé</h3><span class="price"><span class="now">3 000 F CFA</span></span></span></button></div>
     </div>
-    <div class="car-ui"><div class="car-dots" id="serviceDots"></div><span class="car-count" id="serviceCount">1 / 3</span></div>
   </div>
 </section>
 
@@ -705,16 +705,18 @@ footer{padding-bottom:90px}
 
 <div class="modal" id="modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="mTitle">
   <div class="dialog">
-    <button class="close" type="button" id="mClose" aria-label="Fermer la galerie">×</button>
+    <button class="close" type="button" id="mClose" aria-label="Fermer la fiche">×</button>
+    <button class="m-back" id="mBack" type="button" aria-label="Retour au catalogue">‹</button>
     <div class="viewer" id="viewer">
-      <button class="arrow prev" type="button" id="mPrev" aria-label="Photo précédente">‹</button>
-      <button class="arrow next" type="button" id="mNext" aria-label="Photo suivante">›</button>
-      <div class="index" id="mIndex"></div>
+      <button class="arrow prev" type="button" id="mPrev" aria-label="Article précédent">‹</button>
+      <button class="arrow next" type="button" id="mNext" aria-label="Article suivant">›</button>
+      <div class="index" id="mIndex"></div><div class="m-count" id="mCount"></div>
     </div>
     <div class="side">
       <div class="category" id="mCat"></div>
       <h3 id="mTitle"></h3>
       <p class="desc" id="mDesc"></p>
+      <ul class="features" id="mFeat"></ul>
       <div class="thumbs" id="mThumbs" aria-label="Miniatures"></div>
       <div class="price" id="mPrice"></div>
       <p class="legal" id="mLegal" hidden>Visuels d'illustration : les marques, logos et personnages visibles servent uniquement d'exemples de rendu.</p>
@@ -725,6 +727,7 @@ footer{padding-bottom:90px}
 
 <footer><div class="wrap footer-row"><div style="display:flex;align-items:center;gap:12px"><img src="img/logo.webp" data-logo alt="SAWATECH" width="64" height="62" style="height:62px;width:auto;mix-blend-mode:screen"><span>Boutique, personnalisation &amp; services digitaux</span></div><div>WhatsApp : +226 64 44 29 42 · Ouagadougou, Burkina Faso</div><div><a href="mailto:westmarket26@gmail.com">westmarket26@gmail.com</a></div><div><a href="https://www.google.com/maps/search/?api=1&query=Ouagadougou%2C+Burkina+Faso" target="_blank" rel="noopener">Zone de livraison : Ouagadougou et environs ↗</a></div><div>© <span id="year">2026</span> SAWATECH. Tous droits réservés.</div></div></footer>
 
+<button class="to-top" id="toTop" type="button" aria-label="Revenir en haut"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15l7-7 7 7"/></svg></button>
 <script src="products.js" charset="UTF-8"></script>
 <script>
 (function(){
@@ -849,12 +852,8 @@ function action(i,isService){
    RENDU DES CARTES
    ============================================================ */
 function card(i,isService,k){
-  const a=action(i,isService);
   const n=i.images.length;
-  const badge=n>1?`${n} photos · voir en grand`:"Voir en grand";
-  const sw=i.colors?`<ul class="swatches" aria-label="Coloris disponibles">${i.colors.map((c,k)=>`<li><button type="button" style="background:${c[1]}" data-open="${i.id}" data-index="${k}" aria-label="Voir le coloris ${esc(c[0])}"></button></li>`).join("")}<li><small>6 coloris</small></li></ul>`:"";
-  const cat=isService?i.category:CATEGORIES[i.category];
-  return `<div class="tilt s3d" data-k="${k}"><article class="card"><button class="photo${i.cover?" cover":""}${i.dark?" dark":""}" type="button" data-open="${i.id}" aria-label="Voir les photos : ${esc(i.name)}"><img src="${imgSrc(i.images[0])}" alt="${esc(i.name)}" loading="lazy" decoding="async">${i.promo?`<span class="promo-tag">−${pctOf(i)}\u00a0%</span>`:""}<span class="badge">${badge}</span><span class="swipe-hint" aria-hidden="true"></span></button><div class="card-body"><div class="category">${esc(cat)}</div><h3>${esc(i.name)}</h3><p class="desc">${esc(i.short)}</p>${sw}<ul class="features">${(i.features||[]).map(f=>`<li>${esc(f)}</li>`).join("")}</ul><div class="card-foot"><div class="price">${priceHTML(i)}</div><a class="btn ${a.cls}" href="${a.href}" target="_blank" rel="noopener">${a.label}</a></div></div></article></div>`;
+  return `<div class="tilt s3d" data-k="${k}"><button type="button" class="card mini" style="animation-delay:${Math.min(k*45,270)}ms" data-open="${i.id}" aria-label="Voir la fiche : ${esc(i.name)}"><span class="photo${i.cover?" cover":""}${i.dark?" dark":""}"><img src="${imgSrc(i.images[0])}" alt="${esc(i.name)}" loading="lazy" decoding="async">${i.promo?`<span class="promo-tag">−${pctOf(i)}\u00a0%</span>`:""}${n>1?`<span class="ph-count">${n} photos</span>`:""}</span><span class="mini-body"><h3>${esc(i.name)}</h3><span class="price">${priceHTML(i)}</span></span></button></div>`;
 }
 let filter="all";
 function renderFilters(){
@@ -868,30 +867,6 @@ function renderProducts(){
   
 }
 
-/* Carrousels mobiles : compteur, points de progression et slide active */
-const CARPAIRS=[["#productGrid","#productDots","#productCount"],["#serviceGrid","#serviceDots","#serviceCount"]];
-function carSlides(box){return [...box.children].filter(e=>e.classList.contains("tilt"))}
-function carUpdate(box,dotsEl,countEl,slides){
-  if(!slides.length)return;
-  const step=slides[0].offsetWidth+14;
-  const i=Math.max(0,Math.min(slides.length-1,Math.round(box.scrollLeft/step)));
-  slides.forEach((s,k)=>s.classList.toggle("is-active",k===i));box.classList.toggle("car-start",i===0);
-  [...dotsEl.children].forEach((d,k)=>d.classList.toggle("on",k===i));
-  if(countEl)countEl.textContent=(i+1)+" / "+slides.length;
-}
-function syncCarousels(reset){
-  CARPAIRS.forEach(([g,dots,count])=>{
-    const box=$(g),dotsEl=$(dots),countEl=$(count);if(!box||!dotsEl)return;
-    const slides=carSlides(box);
-    dotsEl.innerHTML=slides.map((_,i)=>`<button type="button" class="car-dot" data-i="${i}" aria-label="Article ${i+1} sur ${slides.length}"></button>`).join("");
-    if(reset)box.scrollLeft=0;
-    carUpdate(box,dotsEl,countEl,slides);
-    if(!box.dataset.carBound){box.dataset.carBound="1";let raf2=false;
-      box.addEventListener("scroll",()=>{if(raf2)return;raf2=true;requestAnimationFrame(()=>{raf2=false;carUpdate(box,dotsEl,countEl,carSlides(box));});},{passive:true});
-      dotsEl.addEventListener("click",e=>{const b=e.target.closest(".car-dot");if(!b)return;const s=carSlides(box);const i=+b.dataset.i;const step=s[0].offsetWidth+14;const left=i*step-(box.clientWidth-s[0].offsetWidth)/2;box.scrollTo({left,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});});
-    }
-  });
-}
 function renderServices(){
   $("#serviceGrid").innerHTML=published(CATALOG.services).filter(s=>!s.showcase).map((s,k)=>card(s,true,k)).join("");
   
@@ -918,23 +893,33 @@ function renderAndrox(){
    GALERIE
    ============================================================ */
 const modal=$("#modal"),viewer=$("#viewer");
-let cur=null,idx=0,lastFocus=null;
+let cur=null,idx=0,lastFocus=null,modalList=[],modalIdx=0,pendingDir=0;
 function findItem(id){return [...CATALOG.products,...CATALOG.services].find(x=>x.id===id)}
 function openItem(id,start=0){
   const item=findItem(id);if(!item||item.status!=="published")return;
   const isService=CATALOG.services.includes(item);
-  cur=item;idx=start;lastFocus=document.activeElement;
+  modalList=item.showcase?[item]:isService?published(CATALOG.services).filter(s=>!s.showcase):published(CATALOG.products).filter(p=>filter==="all"||p.category===filter);
+  modalIdx=Math.max(0,modalList.findIndex(x=>x.id===item.id));
+  const wasOpen=modal.classList.contains("open");
+  cur=item;idx=start;if(!wasOpen)lastFocus=document.activeElement;
   $("#mCat").textContent=isService?item.category:CATEGORIES[item.category];
   $("#mTitle").textContent=item.name;
   $("#mDesc").textContent=item.description;
+  $("#mFeat").innerHTML=(item.features||[]).map(f=>`<li>${esc(f)}</li>`).join("");
   $("#mPrice").innerHTML=priceHTML(item);
   {const L=$("#mLegal");L.textContent=item.legal||"Visuels d'illustration : les marques, logos et personnages visibles servent uniquement d'exemples de rendu.";L.hidden=!(item.illustrative||item.legal);}
   const a=action(item,isService);
   const b=$("#mBtn");b.className="btn "+a.cls;b.textContent=a.label;b.href=a.href;
   viewer.classList.toggle("dark",!!item.dark);
+  $("#mCount").textContent=modalList.length>1?(modalIdx+1)+" / "+modalList.length:"";
+  const pv=$("#mPrev"),nx=$("#mNext");
+  pv.style.display=nx.style.display=modalList.length>1?"grid":"none";
+  pv.classList.toggle("off",modalIdx===0);nx.classList.toggle("off",modalIdx>=modalList.length-1);
   modal.classList.add("open");modal.setAttribute("aria-hidden","false");
+  if(pendingDir){modal.classList.remove("enter-next","enter-prev");void modal.offsetWidth;modal.classList.add(pendingDir>0?"enter-next":"enter-prev");pendingDir=0;}
   document.body.style.overflow="hidden";
-  showMedia();showVideos();$("#mClose").focus();
+  const side=$(".side");if(side)side.scrollTop=0;
+  showMedia();showVideos();if(!wasOpen)$("#mClose").focus();
 }
 function showMedia(){
   const n=cur.images.length;
@@ -943,26 +928,30 @@ function showMedia(){
   img.src=imgSrc(cur.images[idx]);img.alt=cur.name+" – photo "+(idx+1);
   $("#mIndex").textContent=(idx+1)+" / "+n;
   $("#mIndex").style.display=n>1?"":"none";
-  $("#mPrev").style.display=$("#mNext").style.display=n>1?"grid":"none";
   $("#mThumbs").innerHTML=n>1?cur.images.map((k,i)=>`<button class="thumb${i===idx?" active":""}" type="button" data-thumb="${i}" aria-label="Afficher la photo ${i+1}"><img src="${imgSrc(k)}" alt="" loading="lazy"></button>`).join(""):"";
 }
 function showVideos(){let v=$("#mVideos");if(!v){v=document.createElement("div");v.id="mVideos";v.style.cssText="margin:12px 0";$("#mThumbs").after(v);}v.innerHTML=(cur.videos||[]).map(u=>`<video src="${esc(u)}" controls playsinline preload="metadata" style="width:100%;border-radius:10px;margin-top:8px;background:#000"></video>`).join("");}
-function step(d){if(!cur)return;idx=(idx+d+cur.images.length)%cur.images.length;showMedia();}
+function step(d){if(!cur||cur.images.length<2)return;idx=(idx+d+cur.images.length)%cur.images.length;showMedia();}
+function stepItem(d){if(!cur)return;const j=modalIdx+d;if(j<0||j>=modalList.length)return;pendingDir=d;openItem(modalList[j].id,0);}
 function closeModal(){
-  modal.classList.remove("open");modal.setAttribute("aria-hidden","true");
+  modal.classList.remove("open","enter-next","enter-prev");modal.setAttribute("aria-hidden","true");
   document.body.style.overflow="";cur=null;{const mv=$("#mVideos");if(mv)mv.innerHTML="";}
   if(lastFocus&&lastFocus.focus)lastFocus.focus();
 }
 $("#mClose").addEventListener("click",closeModal);
-$("#mPrev").addEventListener("click",()=>step(-1));
-$("#mNext").addEventListener("click",()=>step(1));
+$("#mBack").addEventListener("click",closeModal);
+const toTopEl=$("#toTop");let topRaf=false;
+if(toTopEl){addEventListener("scroll",()=>{if(topRaf)return;topRaf=true;requestAnimationFrame(()=>{topRaf=false;toTopEl.classList.toggle("show",scrollY>600);});},{passive:true});
+toTopEl.addEventListener("click",()=>scrollTo({top:0,behavior:reduced?"auto":"smooth"}));}
+$("#mPrev").addEventListener("click",()=>stepItem(-1));
+$("#mNext").addEventListener("click",()=>stepItem(1));
 $("#mThumbs").addEventListener("click",e=>{const t=e.target.closest("[data-thumb]");if(t){idx=+t.dataset.thumb;showMedia();}});
 modal.addEventListener("click",e=>{if(e.target===modal)closeModal();});
 document.addEventListener("keydown",e=>{
   if(!modal.classList.contains("open"))return;
   if(e.key==="Escape")closeModal();
-  else if(e.key==="ArrowRight")step(1);
-  else if(e.key==="ArrowLeft")step(-1);
+  else if(e.key==="ArrowRight")stepItem(1);
+  else if(e.key==="ArrowLeft")stepItem(-1);
   else if(e.key==="Tab"){
     const f=[...modal.querySelectorAll("button,a[href]")].filter(x=>x.offsetParent!==null);
     if(!f.length)return;
@@ -971,14 +960,15 @@ document.addEventListener("keydown",e=>{
     else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}
   }
 });
-let tx=null;
-viewer.addEventListener("touchstart",e=>{tx=e.touches[0].clientX},{passive:true});
-viewer.addEventListener("touchend",e=>{if(tx==null)return;const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50)step(d<0?1:-1);tx=null;});
+let tx=null,ty=null,lastSwipeT=0;
+viewer.addEventListener("touchstart",e=>{tx=e.touches[0].clientX;ty=e.touches[0].clientY;},{passive:true});
+viewer.addEventListener("touchend",e=>{if(tx==null||!cur)return;const d=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;if(Math.abs(d)>50&&Math.abs(d)>Math.abs(dy)){lastSwipeT=Date.now();stepItem(d<0?1:-1);}tx=null;ty=null;});
+viewer.addEventListener("click",e=>{if(e.target.closest("button")||!cur||Date.now()-lastSwipeT<450)return;step(1);});
 document.addEventListener("click",e=>{
   const o=e.target.closest("[data-open]");
   if(o)openItem(o.dataset.open,+(o.dataset.index||0));
   const f=e.target.closest("[data-filter]");
-  if(f){filter=f.dataset.filter;renderFilters();renderProducts();collect3d();frame();syncCarousels(true);}
+  if(f){filter=f.dataset.filter;renderFilters();renderProducts();collect3d();frame();}
 });
 
 /* Hero : animation CSS uniquement, aucun son, aucun rejeu. */
@@ -1066,10 +1056,10 @@ async function loadSupabase(){
 /* Catalogue intégré affiché immédiatement (comme le premier site).
    Supabase ne le remplace que s'il renvoie des produits publiés,
    avec un délai maximal pour ne jamais bloquer l'affichage. */
-renderFilters();renderProducts();renderServices();renderAndrox();syncCarousels(true);
+renderFilters();renderProducts();renderServices();renderAndrox();
 Promise.race([loadSupabase(),new Promise((_,rej)=>setTimeout(()=>rej(new Error("timeout Supabase")),8000))])
   .catch(e=>console.warn("Supabase indisponible, catalogue intégré conservé :",e))
-  .finally(()=>{renderFilters();renderProducts();renderServices();renderAndrox();collect3d();frame();syncCarousels(true);});
+  .finally(()=>{renderFilters();renderProducts();renderServices();renderAndrox();collect3d();frame();});
 })();
 </script>
 
