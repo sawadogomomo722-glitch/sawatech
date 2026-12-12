@@ -404,6 +404,26 @@ footer{padding-bottom:90px}
 }
 @keyframes story-in{from{opacity:.25;transform:translateY(46px) scale(.97)}to{opacity:1;transform:none}}
 @keyframes story-zoom{from{transform:scale(1.08)}to{transform:scale(1)}}
+/* --- Barre de navigation basse mobile + carrousels swipe --- */
+.tabbar,.car-ui{display:none}
+@media(max-width:760px){
+  .wa-float{display:none}
+  #productGrid,#serviceGrid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;padding:6px 2px 12px;scrollbar-width:none}
+  #productGrid::-webkit-scrollbar,#serviceGrid::-webkit-scrollbar{display:none}
+  #productGrid .tilt,#serviceGrid .tilt{flex:0 0 86%;scroll-snap-align:center;opacity:.55;transform:scale(.96);transition:opacity .35s var(--ease),transform .35s var(--ease)}
+  #productGrid .tilt.is-active,#serviceGrid .tilt.is-active{opacity:1;transform:none}
+  .car-ui{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 6px 4px}
+  .car-dots{display:flex;gap:6px;align-items:center}
+  .car-dot{width:8px;height:8px;border-radius:999px;border:0;padding:0;background:#c9cfdd;cursor:pointer;transition:width .25s,background-color .25s}
+  .car-dot.on{width:22px;background:var(--gold,#F5B83D)}
+  .car-count{font-size:.82rem;font-weight:600;color:var(--muted)}
+  .tabbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:60;background:rgba(5,10,24,.94);backdrop-filter:blur(10px);border-top:1px solid rgba(245,184,61,.35);padding-bottom:env(safe-area-inset-bottom)}
+  .tabbar a{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:9px 2px 7px;color:#cfd6e4;text-decoration:none;font-size:.66rem;font-weight:600;letter-spacing:.02em}
+  .tabbar a svg{width:23px;height:23px}
+  .tabbar a.on{color:var(--gold,#F5B83D)}
+  .tabbar a.tab-wa{color:#0b1226;background:var(--gold,#F5B83D);margin:6px 8px 6px 2px;border-radius:14px}
+  footer{padding-bottom:calc(86px + env(safe-area-inset-bottom))}
+}
 </style>
 <script type="application/ld+json">
 {
@@ -612,6 +632,7 @@ footer{padding-bottom:90px}
     <div class="tilt s3d" data-k="3"><article class="card"><button class="photo" type="button" data-open="trepied-telephone" aria-label="Voir les photos : Trépied téléphone réglable 1,70 m"><img src="img/trepied170.webp" alt="Trépied téléphone réglable 1,70 m" loading="lazy" decoding="async"><span class="promo-tag">−50 %</span><span class="badge">Voir en grand</span></button><div class="card-body"><div class="category">Création de contenu</div><h3>Trépied téléphone réglable 1,70 m</h3><p class="desc">Filmez, photographiez et lancez vos lives avec un cadrage stable et les mains libres, jusqu&#x27;à 1,70 m.</p><ul class="features"><li>Hauteur réglable jusqu&#x27;à 1,70 m</li><li>Support ajustable compatible avec la plupart des smartphones</li><li>Pieds pliables pour le rangement et le transport</li><li>Idéal pour vidéos, photos, lives et appels vidéo</li></ul><div class="card-foot"><div class="price"><span class="now">3 500 F CFA</span><span class="old">7 000 F CFA</span><span class="off">−50 %</span><span class="save">Vous économisez 3 500 F CFA</span></div><a class="btn btn-order" href="https://wa.me/22664442942?text=Bonjour%20SAWATECH%2C%20je%20souhaite%20commander%20%3A%20Tr%C3%A9pied%20t%C3%A9l%C3%A9phone%20r%C3%A9glable%201%2C70%20m%20%283%20500%20F%20CFA%29." target="_blank" rel="noopener">Commander maintenant ↗</a></div></div></article></div>
     <div class="tilt s3d" data-k="4"><article class="card"><button class="photo" type="button" data-open="tshirt-uni-couleurs" aria-label="Voir les photos : T-shirt uni, six coloris"><img src="img/ts1.webp" alt="T-shirt uni, six coloris" loading="lazy" decoding="async"><span class="promo-tag">−50 %</span><span class="badge">6 photos · voir en grand</span></button><div class="card-body"><div class="category">Mode</div><h3>T-shirt uni, six coloris</h3><p class="desc">Un basique sobre et facile à associer, en six coloris. Nous confirmons la disponibilité avant votre commande.</p><ul class="swatches" aria-label="Coloris disponibles"><li><button type="button" style="background:#f4f4f1" data-open="tshirt-uni-couleurs" data-index="0" aria-label="Voir le coloris Blanc"></button></li><li><button type="button" style="background:#1d4fd8" data-open="tshirt-uni-couleurs" data-index="1" aria-label="Voir le coloris Bleu"></button></li><li><button type="button" style="background:#5a3322" data-open="tshirt-uni-couleurs" data-index="2" aria-label="Voir le coloris Marron"></button></li><li><button type="button" style="background:#141414" data-open="tshirt-uni-couleurs" data-index="3" aria-label="Voir le coloris Noir"></button></li><li><button type="button" style="background:#f26a1b" data-open="tshirt-uni-couleurs" data-index="4" aria-label="Voir le coloris Orange"></button></li><li><button type="button" style="background:#1f9a4b" data-open="tshirt-uni-couleurs" data-index="5" aria-label="Voir le coloris Vert"></button></li><li><small>6 coloris</small></li></ul><ul class="features"><li>Manches courtes et col rond</li><li>Six coloris : blanc, bleu, marron, noir, orange et vert</li><li>Facile à porter au quotidien</li><li>Prix affiché par T-shirt</li></ul><div class="card-foot"><div class="price"><span class="now">2 000 F CFA</span><span class="old">4 000 F CFA</span><span class="off">−50 %</span><span class="save">Vous économisez 2 000 F CFA</span></div><a class="btn btn-order" href="https://wa.me/22664442942?text=Bonjour%20SAWATECH%2C%20je%20souhaite%20commander%20%3A%20T-shirt%20uni%2C%20six%20coloris%20%282%20000%20F%20CFA%29.%0ACouleur%20souhait%C3%A9e%20%3A%20%0ATaille%20%3A%20" target="_blank" rel="noopener">Commander maintenant ↗</a></div></div></article></div>
     </div>
+    <div class="car-ui"><div class="car-dots" id="productDots"></div><span class="car-count" id="productCount">1 / 5</span></div>
     <p class="note reveal"><b>Le cadeau idéal vous attend chez SAWATECH.</b> La promotion de Noël de −50 % s'applique à tous les articles, calculée sur le prix d'origine affiché ; les services ne sont pas concernés. Une question ? Notre équipe vous répond directement sur WhatsApp.</p>
   </div>
 </section>
@@ -626,6 +647,7 @@ footer{padding-bottom:90px}
     <div class="tilt s3d" data-k="1"><article class="card"><button class="photo" type="button" data-open="conception-graphique" aria-label="Voir les photos : Affiches, logos et visuels"><img src="img/affiches.webp" alt="Affiches, logos et visuels" loading="lazy" decoding="async"><span class="badge">Voir en grand</span></button><div class="card-body"><div class="category">Service SAWATECH</div><h3>Affiches, logos et visuels</h3><p class="desc">Logos, affiches et visuels qui présentent votre activité avec clarté.</p><ul class="features"><li>Création de logos pour votre marque ou activité</li><li>Affiches pour vos offres et événements</li><li>Visuels adaptés à vos réseaux sociaux</li></ul><div class="card-foot"><div class="price"><span class="ask">Sur devis, après échange</span></div><a class="btn btn-chat" href="https://wa.me/22664442942?text=Bonjour%20SAWATECH%2C%20je%20souhaite%20discuter%20de%20votre%20service%20%3A%20Affiches%2C%20logos%20et%20visuels." target="_blank" rel="noopener">Demander un devis ↗</a></div></div></article></div>
     <div class="tilt s3d" data-k="2"><article class="card"><button class="photo" type="button" data-open="tiktok" aria-label="Voir les photos : Création de compte TikTok monétisé"><img src="img/tiktok.webp" alt="Création de compte TikTok monétisé" loading="lazy" decoding="async"><span class="badge">Voir en grand</span></button><div class="card-body"><div class="category">Service SAWATECH</div><h3>Création de compte TikTok monétisé</h3><p class="desc">Nous créons et configurons votre compte TikTok, avec un profil bien présenté dès le départ.</p><ul class="features"><li>Création et configuration du compte</li><li>Mise en place du profil et de sa présentation</li><li>Premiers repères pour publier avec cohérence</li></ul><div class="card-foot"><div class="price"><span class="now">3 000 F CFA</span></div><a class="btn btn-order" href="https://wa.me/22664442942?text=Bonjour%20SAWATECH%2C%20je%20souhaite%20commander%20%3A%20Cr%C3%A9ation%20de%20compte%20TikTok%20mon%C3%A9tis%C3%A9%20%283%20000%20F%20CFA%29." target="_blank" rel="noopener">Demander un devis ↗</a></div></div></article></div>
     </div>
+    <div class="car-ui"><div class="car-dots" id="serviceDots"></div><span class="car-count" id="serviceCount">1 / 3</span></div>
   </div>
 </section>
 
@@ -835,6 +857,31 @@ function renderProducts(){
   $("#productGrid").innerHTML=items.length?items.map((p,k)=>card(p,false,k)).join(""):'<div class="empty">Aucun article dans cette catégorie pour le moment.</div>';
   
 }
+
+/* Carrousels mobiles : compteur, points de progression et slide active */
+const CARPAIRS=[["#productGrid","#productDots","#productCount"],["#serviceGrid","#serviceDots","#serviceCount"]];
+function carSlides(box){return [...box.children].filter(e=>e.classList.contains("tilt"))}
+function carUpdate(box,dotsEl,countEl,slides){
+  if(!slides.length)return;
+  const step=slides[0].offsetWidth+14;
+  const i=Math.max(0,Math.min(slides.length-1,Math.round(box.scrollLeft/step)));
+  slides.forEach((s,k)=>s.classList.toggle("is-active",k===i));
+  [...dotsEl.children].forEach((d,k)=>d.classList.toggle("on",k===i));
+  if(countEl)countEl.textContent=(i+1)+" / "+slides.length;
+}
+function syncCarousels(reset){
+  CARPAIRS.forEach(([g,dots,count])=>{
+    const box=$(g),dotsEl=$(dots),countEl=$(count);if(!box||!dotsEl)return;
+    const slides=carSlides(box);
+    dotsEl.innerHTML=slides.map((_,i)=>`<button type="button" class="car-dot" data-i="${i}" aria-label="Article ${i+1} sur ${slides.length}"></button>`).join("");
+    if(reset)box.scrollLeft=0;
+    carUpdate(box,dotsEl,countEl,slides);
+    if(!box.dataset.carBound){box.dataset.carBound="1";let raf2=false;
+      box.addEventListener("scroll",()=>{if(raf2)return;raf2=true;requestAnimationFrame(()=>{raf2=false;carUpdate(box,dotsEl,countEl,carSlides(box));});},{passive:true});
+      dotsEl.addEventListener("click",e=>{const b=e.target.closest(".car-dot");if(!b)return;const s=carSlides(box);const i=+b.dataset.i;const step=s[0].offsetWidth+14;const left=i*step-(box.clientWidth-s[0].offsetWidth)/2;box.scrollTo({left,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});});
+    }
+  });
+}
 function renderServices(){
   $("#serviceGrid").innerHTML=published(CATALOG.services).filter(s=>!s.showcase).map((s,k)=>card(s,true,k)).join("");
   
@@ -921,7 +968,7 @@ document.addEventListener("click",e=>{
   const o=e.target.closest("[data-open]");
   if(o)openItem(o.dataset.open,+(o.dataset.index||0));
   const f=e.target.closest("[data-filter]");
-  if(f){filter=f.dataset.filter;renderFilters();renderProducts();collect3d();frame();}
+  if(f){filter=f.dataset.filter;renderFilters();renderProducts();collect3d();frame();syncCarousels(true);}
 });
 
 /* Hero : animation CSS uniquement, aucun son, aucun rejeu. */
@@ -1009,13 +1056,14 @@ async function loadSupabase(){
 /* Catalogue intégré affiché immédiatement (comme le premier site).
    Supabase ne le remplace que s'il renvoie des produits publiés,
    avec un délai maximal pour ne jamais bloquer l'affichage. */
-renderFilters();renderProducts();renderServices();renderAndrox();
+renderFilters();renderProducts();renderServices();renderAndrox();syncCarousels(true);
 Promise.race([loadSupabase(),new Promise((_,rej)=>setTimeout(()=>rej(new Error("timeout Supabase")),8000))])
   .catch(e=>console.warn("Supabase indisponible, catalogue intégré conservé :",e))
-  .finally(()=>{renderFilters();renderProducts();renderServices();renderAndrox();collect3d();frame();});
+  .finally(()=>{renderFilters();renderProducts();renderServices();renderAndrox();collect3d();frame();syncCarousels(true);});
 })();
 </script>
 
+<nav class="tabbar" aria-label="Navigation mobile"><a href="#accueil"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/></svg><span>Accueil</span></a><a href="#produits"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.4" fill="currentColor" stroke="none"/></svg><span>Offres</span></a><a href="#androx"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 11h4M8 9v4M15 12h.01M18 10h.01"/><path d="M17.3 5H6.7a4 4 0 0 1-3.9 3.2l-1.5 7A3 3 0 0 0 4.2 19a3 3 0 0 0 2.3-1.1 3 3 0 0 0 2.9-3.8l-1.5-7A4 4 0 0 1 17.3 5z"/></svg><span>ANDROX</span></a><a href="#services"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg><span>Services</span></a><a class="tab-wa" href="https://wa.me/22664442942?text=Bonjour%20SAWATECH%2C%20je%20souhaite%20commander" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1v3.5c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg><span>WhatsApp</span></a></nav>
 <a class="wa-float" href="https://wa.me/22664442942?text=Bonjour%20SAWATECH%2C%20je%20souhaite%20commander" target="_blank" rel="noopener" aria-label="Commander sur WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg></a>
 <script>
 (function(){var target=new Date('2027-01-12T23:59:59+00:00').getTime();var d=document.getElementById('cd-d'),h=document.getElementById('cd-h'),m=document.getElementById('cd-m'),s=document.getElementById('cd-s');function pad(n){return String(n).padStart(2,'0')}function tick(){var diff=target-Date.now();if(diff<=0){if(d)d.textContent='00';if(h)h.textContent='00';if(m)m.textContent='00';if(s)s.textContent='00';return}var days=Math.floor(diff/86400000);diff-=days*86400000;var hrs=Math.floor(diff/3600000);diff-=hrs*3600000;var min=Math.floor(diff/60000);diff-=min*60000;var sec=Math.floor(diff/1000);if(d)d.textContent=pad(days);if(h)h.textContent=pad(hrs);if(m)m.textContent=pad(min);if(s)s.textContent=pad(sec)}tick();setInterval(tick,1000);})();
